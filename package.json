@@ -10,9 +10,9 @@
   },
   "devDependencies": {
     "@vituum/vite-plugin-pug": "^1.1.0",
+    "pug": "^3.0.4",
     "sass": "^1",
     "vite": "8.3.3",
     "vituum": "^1.2.0"
-  },
-  "dependencies": {}
+  }
 }
