@@ -1,0 +1,41 @@
+@use "sass:map";
+
+$colors: (
+	accent: #F95858,
+	accent-hover: #E44646,
+	teal: #2CD5C4,
+	text-dark: #3A3A3C,
+	text: #666A6E,
+	muted: #9AA0A6,
+	bg-light: #F0F3F4,
+	border: #E1E5E8,
+	footer: #2A2A2D,
+	white: #FFFFFF,
+	logo: #B9BEC3,
+	dot: #CFD5D9,
+	footer-muted: #8E9297,
+	footer-subtle: #777B80,
+	footer-link: #A9ADB3,
+	footer-field: #38383C,
+	footer-field-border: #47474C,
+	footer-divider: #3B3B40,
+	social-rss: #F7A64A,
+	social-f: #4D6DB3,
+	social-tw: #20B5E9,
+	social-dr: #EE7CB0,
+	social-p: #E84849
+);
+
+@function color($key) {
+	@return map.get($colors, $key);
+}
+
+$fonts: (
+	oswald: ('Oswald', sans-serif),
+	open-sans: ('Open Sans', sans-serif),
+	dancing: ('Dancing Script', cursive)
+);
+
+@function font($key) {
+	@return map.get($fonts, $key);
+}
