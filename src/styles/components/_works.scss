@@ -66,15 +66,14 @@
   }
 }
 
-#filter-all:checked ~ .works-head .chip[for='filter-all'],
-#filter-branding:checked ~ .works-head .chip[for='filter-branding'],
-#filter-identity:checked ~ .works-head .chip[for='filter-identity'],
-#filter-print:checked ~ .works-head .chip[for='filter-print'],
-#filter-web:checked ~ .works-head .chip[for='filter-web'],
-#filter-motion:checked ~ .works-head .chip[for='filter-motion'] {
-  border-color: color(accent);
-  background-color: color(accent);
-  color: color(white);
+$filters: all, branding, identity, print, web, motion;
+
+@each $f in $filters {
+  #filter-#{$f}:checked ~ .works-head .chip[for='filter-#{$f}'] {
+    border-color: color(accent);
+    background-color: color(accent);
+    color: color(white);
+  }
 }
 
 .works-grid {
@@ -161,12 +160,12 @@
   color: color(teal);
 }
 
-#filter-branding:checked ~ .works-grid .work-card:not([data-category='branding']),
-#filter-identity:checked ~ .works-grid .work-card:not([data-category='identity']),
-#filter-print:checked ~ .works-grid .work-card:not([data-category='print']),
-#filter-web:checked ~ .works-grid .work-card:not([data-category='web']),
-#filter-motion:checked ~ .works-grid .work-card:not([data-category='motion']) {
-  display: none;
+$categories: branding, identity, print, web, motion;
+
+@each $cat in $categories {
+  #filter-#{$cat}:checked ~ .works-grid .work-card:not([data-category='#{$cat}']) {
+    display: none;
+  }
 }
 
 #filter-all:checked ~ .works-grid .work-card:nth-child(n + 6) {
