@@ -11,13 +11,23 @@ mixin icon(name, w, h)
       when 'chevron'
         include ./icons/chevron.svg
 
-mixin button(text, href, type)
-  if type === 'primary'
-    a.btn.btn-primary(href=href)= text
-  else if type === 'secondary'
-    a.btn.btn-secondary(href=href)= text
+mixin btn(text, href, type)
+  if href
+    case type
+      when 'primary'
+        a.btn.btn-primary(href=href)= text
+      when 'secondary'
+        a.btn.btn-secondary(href=href)= text
+      default
+        a.btn(href=href)= text
   else
-    a.btn(href=href)= text
+    case type
+      when 'primary'
+        button.btn.btn-primary(type='button')= text
+      when 'secondary'
+        button.btn.btn-secondary(type='button')= text
+      default
+        button.btn(type='button')= text
 
 mixin social-icon(s)
   a.social-icon(href='#', class=`social-${s.cls}`, aria-label=s.label)= s.text
@@ -27,11 +37,21 @@ mixin section-heading(title, desc)
   if desc
     p.section-desc= desc
 
-mixin picture(name, alt, cls)
+mixin picture(name, alt, cls, eager)
   picture
     source(type='image/avif', srcset=`/src/assets/images/${name}.avif`)
     source(type='image/webp', srcset=`/src/assets/images/${name}.webp`)
-    img(src=`/src/assets/images/${name}.png`, alt=alt, class=cls, loading='lazy', decoding='async')
+    if eager
+      img(
+        src=`/src/assets/images/${name}.png`,
+        alt=alt,
+        class=cls,
+        fetchpriority='high',
+        decoding='async'
+      )
+    else
+      img(src=`/src/assets/images/${name}.png`, alt=alt, class=cls, loading='lazy', decoding='async')
+
 mixin work-card(work)
   article.work-card(data-category=work.category, tabindex='0')
     +picture(work.image || 'work-1', work.alt, 'card-img')
