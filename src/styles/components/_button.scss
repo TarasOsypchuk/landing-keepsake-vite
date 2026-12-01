@@ -13,6 +13,8 @@
 	line-height: 19px;
 	letter-spacing: 1px;
 	text-transform: uppercase;
+	user-select: none;
+	backdrop-filter: blur(4px);
 
 	&--primary {
 		background-color: color(accent);
