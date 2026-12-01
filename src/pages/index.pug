@@ -3,6 +3,9 @@ extends ../layouts/main.pug
 block data
 	include ../data/data.pug
 
+block header
+	include ../components/header
+
 block content
 	main
 		section.hero
@@ -21,7 +24,7 @@ block content
 				input#filter-web.filter-radio(type="radio" name="portfolio-filter")
 				input#filter-motion.filter-radio(type="radio" name="portfolio-filter")
 				.works-head
-					+section-heading('What do we do', 'We are a small team of designers and makers who help brands look their best online and offline.')
+					h2.section-title Our awesome works 
 					.filter-chips
 						each filter in ['all', 'branding', 'identity', 'print', 'web', 'motion']
 							label.chip(for=`filter-${filter}`)= filter.charAt(0).toUpperCase() + filter.slice(1)
@@ -124,3 +127,5 @@ block content
 							span.dot.active
 							span.dot
 							span.dot
+block footer
+	include ../components/footer
