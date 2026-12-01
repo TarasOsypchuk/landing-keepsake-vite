@@ -1,0 +1,30 @@
+@use "../abstracts" as *;
+
+.section {
+	padding-top: var(--section-padding);
+}
+
+.section-title {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-family: font(oswald);
+	font-weight: 400;
+	font-size: 18px;
+	line-height: 27px;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+	color: color(text-dark);
+
+	&::after {
+		content: '';
+		width: 16px;
+		height: 2px;
+		background-color: color(accent);
+	}
+}
+
+.section-desc {
+	margin-top: 14px;
+	margin-bottom: 14px;
+}
