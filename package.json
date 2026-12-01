@@ -19,7 +19,8 @@
     "prepare": "husky",
     "predeploy": "npm run build && node -e \"const fs=require('fs');fs.renameSync('dist/index.pug.html','dist/index.html')\"",
     "deploy": "gh-pages -d dist",
-    "images": "node scripts/images.js"
+    "images": "node scripts/images.js",
+    "lint": "stylelint \"src/**/*.scss\" && prettier --check ."
   },
   "lint-staged": {
     "*.{js,json,pug,html}": "prettier --write",

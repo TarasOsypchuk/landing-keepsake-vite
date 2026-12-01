@@ -3,7 +3,7 @@ import pug from '@vituum/vite-plugin-pug'
 import path from 'path'
 
 export default {
-  base: process.env.NODE_ENV === 'production' ? '/landing-keepsake-vite/' : '/',
+  base: process.env.BASE_PATH || '/',
   plugins: [
     vituum({
       imports: {
