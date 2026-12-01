@@ -1,131 +1,133 @@
 extends ../layouts/main.pug
 
 block data
-	include ../data/data.pug
+  include ../data/data.pug
 
 block header
-	include ../components/header
+  include ../components/header
 
 block content
-	main
-		section.hero
-			.container
-				h1.hero-title We're Keepsake, a digital & branding agency
-				p.hero-desc Specializing in web design, poster, motion video, based in London. We love to turn ideas into beautiful things.
-				.hero-actions
-					+button('See our works', '#works', 'primary')
-					+button('Get in touch', '#contact', 'secondary')
-		section.works.section#works
-			.container
-				input#filter-all.filter-radio(type="radio" name="portfolio-filter" checked)
-				input#filter-branding.filter-radio(type="radio" name="portfolio-filter")
-				input#filter-identity.filter-radio(type="radio" name="portfolio-filter")
-				input#filter-print.filter-radio(type="radio" name="portfolio-filter")
-				input#filter-web.filter-radio(type="radio" name="portfolio-filter")
-				input#filter-motion.filter-radio(type="radio" name="portfolio-filter")
-				.works-head
-					h2.section-title Our awesome works 
-					.filter-chips
-						each filter in ['all', 'branding', 'identity', 'print', 'web', 'motion']
-							label.chip(for=`filter-${filter}`)= filter.charAt(0).toUpperCase() + filter.slice(1)
-				.works-grid
-					each work in works
-						article.work-card(data-category=work.category tabindex="0")
-							if work.category === 'branding'
-								span.badge-new(style="position:absolute;top:8px;left:8px;background:red;color:white;padding:2px 6px;font-size:10px;") NEW
-							+picture('work-1', work.alt, 'card-img')
-							.hover-overlay
-								span.plus-icon(aria-hidden="true")
-									svg(width="16" height="16")
-										use(href="#icon-plus")
-								h3.card-title= work.title
-								.card-divider
-								span.card-cat= work.category.charAt(0).toUpperCase() + work.category.slice(1)
-				.load-more
-					button.btn.btn-secondary.btn-load-more(type="button") Load more works
-		section.cta.section
-			.container.cta-container
-				h2.cta-title Would you love to work with us?
-				a.btn.btn-primary(href="#contact")
-					svg(width="14" height="10" aria-hidden="true")
-						use(href="#icon-mail")
-					| Contact us
-		section.services.section#about
-			.container
-				h2.section-title What do we do
-				p.section-desc We are a small team of designers and makers who help brands look their best online and offline.
-				.services-grid
-					article.service-card
-						.service-icon-bg
-							svg(width="42" height="30" viewBox="0 0 42 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true")
-								rect(x="1" y="1" width="40" height="22")
-								path(d="M21 23v5M13 29h16")
-						h3.service-title Web design
-						p.service-text Responsive sites and product interfaces that look sharp on every screen.
-					article.service-card
-						.service-icon-bg
-							svg(width="40" height="32" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true")
-								rect(x="1" y="7" width="38" height="24")
-								path(d="M12 1l8 6 8-6")
-						h3.service-title Motion video
-						p.service-text Explainers, logo animations and social clips that bring brands to life.
-					article.service-card
-						.service-icon-bg
-							svg(width="42" height="34" viewBox="0 0 42 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true")
-								path(d="M11 17V1h20v16")
-								rect(x="1" y="17" width="40" height="16")
-								path(d="M11 25h20")
-						h3.service-title Print design
-						p.service-text Posters, packaging and stationery prepared to be printed right.
-					article.service-card
-						.service-icon-bg
-							svg(width="34" height="30.6" aria-hidden="true")
-								use(href="#icon-heart")
-						h3.service-title Illustration
-						p.service-text Custom illustrations and icon sets in a style that is yours alone.
-		section.stats.section
-			.container
-				.stats-grid
-					each stat in stats
-						.stat-item
-							p.stat-number= stat.number
-							p.stat-label= stat.label
-		section.journal.section#journal
-			.container
-				h2.section-title From the journal
-				p.section-desc Notes on process, case studies and things that inspire us.
-				.journal-grid
-					each post in journal
-						article.journal-card
-							.journal-thumb
-								+picture('journal-1', '', 'journal-img')
-							.journal-content
-								p.journal-meta= `${post.date} / ${post.category}`
-								h3.journal-title= post.title
-								p.journal-excerpt= post.excerpt
-								a.read-more(href="#")
-									| Read more
-									svg(width="5" height="9" aria-hidden="true")
-										use(href="#icon-chevron")
-		section.clients.section
-			.container
-				h2.section-title Clients & kind words
-				p.section-desc Some of the teams that trusted us with their brands.
-				ul.client-logos
-					each client in clients
-						li.client-logo= client
-				blockquote.testimonial
-					span.quote-mark(aria-hidden="true") &ldquo;
-					p.testimonial-text Keepsake turned a vague brief into a brand we are proud of. The team was fast, honest about trade-offs and obsessed with the details.
-					footer.testimonial-author
-						.author-info
-							.author-avatar(aria-hidden="true") OM
-							.author-details
-								p.author-name Olena Marchenko
-								p.author-role Marketing Lead, Nordly
-						.slider-dots(aria-hidden="true")
-							span.dot.active
-							span.dot
-							span.dot
+  main
+    section.hero
+      .container
+        h1.hero-title We're Keepsake, a digital & branding agency
+        p.hero-desc Specializing in web design, poster, motion video, based in London. We love to turn ideas into beautiful things.
+        .hero-actions
+          +button('See our works', '#works', 'primary')
+          +button('Get in touch', '#contact', 'secondary')
+    section#works.works.section
+      .container
+        input#filter-all.filter-radio(type='radio', name='portfolio-filter', checked)
+        input#filter-branding.filter-radio(type='radio', name='portfolio-filter')
+        input#filter-identity.filter-radio(type='radio', name='portfolio-filter')
+        input#filter-print.filter-radio(type='radio', name='portfolio-filter')
+        input#filter-web.filter-radio(type='radio', name='portfolio-filter')
+        input#filter-motion.filter-radio(type='radio', name='portfolio-filter')
+        .works-head
+          h2.section-title Our awesome works
+          .filter-chips
+            each filter in ['all', 'branding', 'identity', 'print', 'web', 'motion']
+              label.chip(for=`filter-${filter}`)= filter.charAt(0).toUpperCase() + filter.slice(1)
+        .works-grid
+          each work in works
+            +work-card(work)
+        .load-more
+          button.btn.btn-secondary.btn-load-more(type='button') Load more works
+    section.cta.section
+      .container.cta-container
+        h2.cta-title Would you love to work with us?
+        a.btn.btn-primary(href='#contact')
+          +icon('mail', '14', '10')
+          | Contact us
+    section#about.services.section
+      .container
+        h2.section-title What do we do
+        p.section-desc We are a small team of designers and makers who help brands look their best online and offline.
+        .services-grid
+          article.service-card
+            .service-icon-bg
+              svg(
+                width='42',
+                height='30',
+                viewBox='0 0 42 30',
+                fill='none',
+                stroke='currentColor',
+                stroke-width='2',
+                aria-hidden='true'
+              )
+                rect(x='1', y='1', width='40', height='22')
+                path(d='M21 23v5M13 29h16')
+            h3.service-title Web design
+            p.service-text Responsive sites and product interfaces that look sharp on every screen.
+          article.service-card
+            .service-icon-bg
+              svg(
+                width='40',
+                height='32',
+                viewBox='0 0 40 32',
+                fill='none',
+                stroke='currentColor',
+                stroke-width='2',
+                aria-hidden='true'
+              )
+                rect(x='1', y='7', width='38', height='24')
+                path(d='M12 1l8 6 8-6')
+            h3.service-title Motion video
+            p.service-text Explainers, logo animations and social clips that bring brands to life.
+          article.service-card
+            .service-icon-bg
+              svg(
+                width='42',
+                height='34',
+                viewBox='0 0 42 34',
+                fill='none',
+                stroke='currentColor',
+                stroke-width='2',
+                aria-hidden='true'
+              )
+                path(d='M11 17V1h20v16')
+                rect(x='1', y='17', width='40', height='16')
+                path(d='M11 25h20')
+            h3.service-title Print design
+            p.service-text Posters, packaging and stationery prepared to be printed right.
+          article.service-card
+            .service-icon-bg
+              +icon('heart', '34', '30.6')
+            h3.service-title Illustration
+            p.service-text Custom illustrations and icon sets in a style that is yours alone.
+    section.stats.section
+      .container
+        .stats-grid
+          each stat in stats
+            .stat-item
+              p.stat-number= stat.number
+              p.stat-label= stat.label
+    section#journal.journal.section
+      .container
+        h2.section-title From the journal
+        p.section-desc Notes on process, case studies and things that inspire us.
+        .journal-grid
+          each post in journal
+            +journal-card(post)
+    section.clients.section
+      .container
+        h2.section-title Clients & kind words
+        p.section-desc Some of the teams that trusted us with their brands.
+        ul.client-logos
+          each client in clients
+            li.client-logo= client
+        blockquote.testimonial
+          span.quote-mark(aria-hidden='true') &ldquo;
+          p.testimonial-text Keepsake turned a vague brief into a brand we are proud of. The team was fast, honest about trade-offs and obsessed with the details.
+          footer.testimonial-author
+            .author-info
+              .author-avatar(aria-hidden='true') OM
+              .author-details
+                p.author-name Olena Marchenko
+                p.author-role Marketing Lead, Nordly
+            .slider-dots(aria-hidden='true')
+              span.dot.active
+              span.dot
+              span.dot
 block footer
-	include ../components/footer
+  include ../components/footer

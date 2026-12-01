@@ -1,31 +1,62 @@
 mixin icon(name, w, h)
-	svg(width=w height=h aria-hidden="true")
-		use(href=`#icon-${name}`)
+  - const attrs = attributes
+  svg(width=w, height=h, aria-hidden='true', ...attrs)
+    case name
+      when 'heart'
+        include ./icons/heart.svg
+      when 'plus'
+        include ./icons/plus.svg
+      when 'mail'
+        include ./icons/mail.svg
+      when 'chevron'
+        include ./icons/chevron.svg
 
 mixin button(text, href, type)
-	if type === 'primary'
-		a.btn.btn-primary(href=href)= text
-	else if type === 'secondary'
-		a.btn.btn-secondary(href=href)= text
-	else
-		a.btn(href=href)= text
+  if type === 'primary'
+    a.btn.btn-primary(href=href)= text
+  else if type === 'secondary'
+    a.btn.btn-secondary(href=href)= text
+  else
+    a.btn(href=href)= text
 
 mixin social-icon(s)
-	a.social-icon(href="#" class=`social-${s.cls}` aria-label=s.label)= s.text
+  a.social-icon(href='#', class=`social-${s.cls}`, aria-label=s.label)= s.text
 
 mixin section-heading(title, desc)
-	h2.section-title= title
-	if desc
-		p.section-desc= desc
+  h2.section-title= title
+  if desc
+    p.section-desc= desc
 
 mixin picture(name, alt, cls)
-	picture
-		source(type="image/avif" srcset=`/src/assets/images/${name}.avif`)
-		source(type="image/webp" srcset=`/src/assets/images/${name}.webp`)
-		img(
-			src=`/src/assets/images/${name}.png`
-			alt=alt
-			class=cls
-			loading="lazy"
-			decoding="async"
-		)
+  picture
+    source(type='image/avif', srcset=`/src/assets/images/${name}.avif`)
+    source(type='image/webp', srcset=`/src/assets/images/${name}.webp`)
+    img(src=`/src/assets/images/${name}.png`, alt=alt, class=cls, loading='lazy', decoding='async')
+mixin work-card(work)
+  article.work-card(data-category=work.category, tabindex='0')
+    +picture(work.image || 'work-1', work.alt, 'card-img')
+    .hover-overlay
+      span.plus-icon(aria-hidden='true')
+        +icon('plus', '16', '16')
+      h3.card-title= work.title
+      .card-divider
+      span.card-cat= work.category.charAt(0).toUpperCase() + work.category.slice(1)
+
+mixin journal-card(post)
+  article.journal-card
+    .journal-thumb
+      +picture('journal-1', '', 'journal-img')
+    .journal-content
+      p.journal-meta= `${post.date} / ${post.category}`
+      h3.journal-title= post.title
+      p.journal-excerpt= post.excerpt
+      a.read-more(href='#')
+        | Read more
+        +icon('chevron', '5', '9')
+
+mixin service-card(icon, title, text)
+  article.service-card
+    .service-icon-bg
+      +icon(icon, '40', '32')
+    h3.service-title= title
+    p.service-text= text
