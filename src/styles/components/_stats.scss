@@ -1,0 +1,46 @@
+@use "../abstracts" as *;
+
+.stats-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	border-top: 1px solid color(border);
+	border-bottom: 1px solid color(border);
+
+	@include mq(md) {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+.stat-item {
+	padding: 24px 0;
+	text-align: center;
+}
+
+.stat-number {
+	margin-bottom: 6px;
+	font-family: font(oswald);
+	font-weight: 300;
+	font-size: 38px;
+	line-height: 56px;
+	color: color(text-dark);
+
+	@include mq(md) {
+		font-size: 40px;
+		line-height: 59px;
+	}
+
+	@include mq(lg) {
+		font-size: 48px;
+		line-height: 71px;
+	}
+}
+
+.stat-label {
+	font-family: font(oswald);
+	font-weight: 400;
+	font-size: 12px;
+	line-height: 18px;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+	color: color(muted);
+}
