@@ -54,7 +54,7 @@ mixin picture(name, alt, cls, eager)
 
 mixin work-card(work)
   article.work-card(data-category=work.category, tabindex='0')
-    +picture(work.image || 'work-1', work.alt, 'card-img')
+    +picture(`${work.image}-400`, work.alt, 'card-img')
     .hover-overlay
       span.plus-icon(aria-hidden='true')
         +icon('plus', '16', '16')
@@ -65,7 +65,7 @@ mixin work-card(work)
 mixin journal-card(post)
   article.journal-card
     .journal-thumb
-      +picture('journal-1', '', 'journal-img')
+      +picture(`${post.image}-300`, '', 'journal-img')
     .journal-content
       p.journal-meta= `${post.date} / ${post.category}`
       h3.journal-title= post.title
