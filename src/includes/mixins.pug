@@ -1,0 +1,19 @@
+mixin icon(name, w, h)
+	svg(width=w height=h aria-hidden="true")
+		use(href=`#icon-${name}`)
+
+mixin button(text, href, type)
+	if type === 'primary'
+		a.btn.btn-primary(href=href)= text
+	else if type === 'secondary'
+		a.btn.btn-secondary(href=href)= text
+	else
+		a.btn(href=href)= text
+
+mixin social-icon(s)
+	a.social-icon(href="#" class=`social-${s.cls}` aria-label=s.label)= s.text
+
+mixin section-heading(title, desc)
+	h2.section-title= title
+	if desc
+		p.section-desc= desc

@@ -24,8 +24,7 @@ header.header
       .nav-actions
         a.btn.btn-primary.nav-mobile-btn(href="#contact") Contact us
         button.btn-favourites(type="button" aria-label="Favourites")
-          svg(width="16" height="14.4" aria-hidden="true")
-            use(href="#icon-heart")
+          +icon('heart', '16', '14.4')
           span.btn-fav-text Favourites
 
       .mobile-nav-info
@@ -35,4 +34,4 @@ header.header
 
       .socials.nav-socials
         each s in socials
-          a.social-icon(href="#" class=s.cls aria-label=s.label)= s.text
+          +social-icon(s)
