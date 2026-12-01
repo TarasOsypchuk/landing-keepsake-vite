@@ -17,7 +17,7 @@
     "lint:css": "stylelint \"src/**/*.scss\" --fix",
     "lint-staged": "lint-staged",
     "prepare": "husky",
-    "predeploy": "npm run build",
+    "predeploy": "npm run build && node -e \"const fs=require('fs');fs.renameSync('dist/index.pug.html','dist/index.html')\"",
     "deploy": "gh-pages -d dist"
   },
   "lint-staged": {
