@@ -1,261 +1,314 @@
-@use "../abstracts" as *;
+@use '../abstracts' as *;
 
 .footer {
-	margin-top: var(--section-padding);
-	padding: 48px 0 28px;
-	background-color: color(footer);
-	color: color(white);
+  margin-top: var(--section-padding);
+  padding: 48px 0 28px;
+  background-color: color(footer);
+  color: color(white);
 
-	@include mq(md) {
-		padding: 64px 0 32px;
-	}
+  @include mq(md) {
+    padding: 64px 0 32px;
+  }
 
-	&__top {
-		display: flex;
-		flex-direction: column;
-		gap: 36px;
+  &__top {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
 
-		@include mq(md) {
-			flex-direction: row;
-			justify-content: space-between;
-			align-items: flex-start;
-			gap: 32px;
-		}
-	}
+    @include mq(md) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+    }
+  }
 
-	&__links {
-		display: flex;
-		gap: 20px;
+  &__links {
+    display: flex;
+    gap: 20px;
 
-		@include mq(md) {
-			order: -1;
-			gap: 32px;
-		}
+    @include mq(md) {
+      order: -1;
+      gap: 32px;
+    }
 
-		@include mq(lg) {
-			gap: 60px;
-		}
-	}
+    @include mq(lg) {
+      gap: 60px;
+    }
+  }
 
-	&__col {
-		flex: 1;
+  &__col {
+    flex: 1;
 
-		@include mq(md) {
-			flex: none;
-			width: 140px;
-		}
+    @include mq(md) {
+      flex: none;
+      width: 140px;
+    }
 
-		@include mq(lg) {
-			width: 180px;
-		}
-	}
+    @include mq(lg) {
+      width: 180px;
+    }
+  }
 
-	&__heading {
-		font-family: font(oswald);
-		font-weight: 400;
-		font-size: 14px;
-		line-height: 21px;
-		letter-spacing: 1.5px;
-		text-transform: uppercase;
-		color: color(white);
-	}
+  &__heading {
+    font-family: font(oswald);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: color(white);
+  }
 
-	&__list {
-		display: flex;
-		flex-direction: column;
-		gap: 12px;
-		margin-top: 12px;
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
 
-		a {
-			color: color(footer-link);
-			line-height: 20px;
+    a {
+      color: color(footer-link);
+      line-height: 20px;
 
-			&:hover { color: color(white); }
-		}
-	}
+      &:hover {
+        color: color(white);
+      }
+    }
+  }
 
-	&__divider {
-		height: 1px;
-		margin: 36px 0 24px;
-		background-color: color(footer-divider);
+  &__divider {
+    height: 1px;
+    margin: 36px 0 24px;
+    background-color: color(footer-divider);
 
-		@include mq(md) { margin: 48px 0 24px; }
-	}
+    @include mq(md) {
+      margin: 48px 0 24px;
+    }
+  }
 
-	&__bottom {
-		display: flex;
-		flex-direction: column-reverse;
-		align-items: center;
-		gap: 16px;
-		text-align: center;
+  &__bottom {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
 
-		@include mq(md) {
-			flex-direction: row;
-			justify-content: space-between;
-			text-align: left;
-		}
-	}
+    @include mq(md) {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
 }
 
 .newsletter-block {
-	display: flex;
-	flex-direction: column;
-	gap: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 
-	@include mq(md) { width: 330px; }
-	@include mq(lg) { width: 420px; }
+  @include mq(md) {
+    width: 330px;
+  }
 
-	&:has(.newsletter-success:target) .newsletter-form {
-		display: none;
-	}
+  @include mq(lg) {
+    width: 420px;
+  }
+
+  &:has(.newsletter-success:target) .newsletter-form {
+    display: none;
+  }
 }
 
 .newsletter-desc {
-	line-height: 20px;
-	color: color(footer-muted);
+  line-height: 20px;
+  color: color(footer-muted);
 }
 
 .newsletter-form {
-	display: flex;
-	flex-direction: column;
-	gap: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .field-row {
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 
-	@include mq(md) {
-		flex-direction: row;
-		gap: 0;
-	}
+  @include mq(md) {
+    flex-direction: row;
+    gap: 0;
+  }
 }
 
 .input-field {
-	width: 100%;
-	height: 44px;
-	padding: 0 14px;
-	border: 1px solid color(footer-field-border);
-	background-color: color(footer-field);
-	color: color(white);
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid color(footer-field-border);
+  background-color: color(footer-field);
+  color: color(white);
 
-	&::placeholder { color: color(footer-subtle); }
+  &::placeholder {
+    color: color(footer-subtle);
+  }
 
-	&:focus {
-		outline: none;
-		border-color: color(teal);
-	}
+  &:focus {
+    outline: none;
+    border-color: color(teal);
+  }
 
-	&:user-invalid {
-		border-color: color(accent);
-	}
+  &:user-invalid {
+    border-color: color(accent);
+  }
 
-	@include mq(md) {
-		flex: 1;
-		min-width: 0;
-	}
+  @include mq(md) {
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 .btn-subscribe {
-	width: 100%;
-	height: 44px;
+  width: 100%;
+  height: 44px;
 
-	@include mq(md) {
-		flex: none;
-		width: 103px;
-	}
+  @include mq(md) {
+    flex: none;
+    width: 103px;
+  }
 }
 
 .field-error {
-	display: none;
-	font-size: 12px;
-	line-height: 16px;
-	color: color(accent);
+  display: none;
+  font-size: 12px;
+  line-height: 16px;
+  color: color(accent);
 
-	.newsletter-form:has(.input-field:user-invalid) & {
-		display: block;
-	}
+  .newsletter-form:has(.input-field:user-invalid) & {
+    display: block;
+  }
 }
 
 .newsletter-success {
-	display: none;
-	line-height: 20px;
-	color: color(teal);
+  display: none;
+  line-height: 20px;
+  color: color(teal);
 
-	&:target { display: block; }
+  &:target {
+    display: block;
+  }
 }
 
 .consent-row {
-	display: flex;
-	align-items: center;
-	gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .consent-checkbox {
-	width: 14px;
-	height: 14px;
-	accent-color: color(accent);
+  width: 14px;
+  height: 14px;
+  accent-color: color(accent);
 }
 
 .consent-text {
-	font-size: 12px;
-	line-height: 16px;
-	color: color(footer-subtle);
-	cursor: pointer;
+  font-size: 12px;
+  line-height: 16px;
+  color: color(footer-subtle);
+  cursor: pointer;
 }
 
 .copyright {
-	font-size: 12px;
-	line-height: 18px;
-	color: color(footer-subtle);
+  font-size: 12px;
+  line-height: 18px;
+  color: color(footer-subtle);
 }
 
 .socials {
-	display: flex;
-	gap: 10px;
+  display: flex;
+  gap: 10px;
 
-	@include mq(md) { gap: 8px; }
-	@include mq(lg) { gap: 10px; }
+  @include mq(md) {
+    gap: 8px;
+  }
+
+  @include mq(lg) {
+    gap: 10px;
+  }
 }
 
 .social-icon {
-	@include flex-center;
-	width: 34px;
-	height: 34px;
-	border-radius: 50%;
-	font-weight: 700;
-	font-size: 12px;
-	line-height: 16px;
-	color: color(white);
+  @include flex-center;
 
-	&:hover { opacity: .85; }
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  color: color(white);
 
-	&--rss { background-color: color(social-rss); }
-	&--f { background-color: color(social-f); }
-	&--tw { background-color: color(social-tw); }
-	&--dr { background-color: color(social-dr); }
-	&--p { background-color: color(social-p); }
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &--rss {
+    background-color: color(social-rss);
+  }
+
+  &--f {
+    background-color: color(social-f);
+  }
+
+  &--tw {
+    background-color: color(social-tw);
+  }
+
+  &--dr {
+    background-color: color(social-dr);
+  }
+
+  &--p {
+    background-color: color(social-p);
+  }
 }
 
 // Compatibility (бо в Pug класи `social-rss` і т.д. пишуться без BEM модифікатора)
-.social-rss { background-color: color(social-rss); }
-.social-f { background-color: color(social-f); }
-.social-tw { background-color: color(social-tw); }
-.social-dr { background-color: color(social-dr); }
-.social-p { background-color: color(social-p); }
+.social-rss {
+  background-color: color(social-rss);
+}
+
+.social-f {
+  background-color: color(social-f);
+}
+
+.social-tw {
+  background-color: color(social-tw);
+}
+
+.social-dr {
+  background-color: color(social-dr);
+}
+
+.social-p {
+  background-color: color(social-p);
+}
 
 .to-top-btn {
-	position: fixed;
-	right: var(--container-padding);
-	bottom: 24px;
-	z-index: 90;
-	@include flex-center;
-	width: 44px;
-	height: 44px;
-	border-radius: 50%;
-	background-color: color(accent);
-	color: color(white);
+  position: fixed;
+  right: var(--container-padding);
+  bottom: 24px;
+  z-index: 90;
 
-	&:hover { background-color: color(accent-hover); }
+  @include flex-center;
+
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: color(accent);
+  color: color(white);
+
+  &:hover {
+    background-color: color(accent-hover);
+  }
 }

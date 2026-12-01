@@ -7,20 +7,31 @@
 @mixin responsive($property, $small, $medium, $large) {
   #{$property}: $small;
 
-  @media (min-width: 768px) {
+  @media (width >= 768px) {
     #{$property}: $medium;
   }
 
-  @media (min-width: 1200px) {
+  @media (width >= 1200px) {
     #{$property}: $large;
   }
 }
 
 @mixin placeholder {
-  ::placeholder { @content; }
-  ::-webkit-input-placeholder { @content; }
-  ::-moz-placeholder { @content; }
-  :-ms-input-placeholder { @content; }
+  ::placeholder {
+    @content;
+  }
+
+  ::input-placeholder {
+    @content;
+  }
+
+  ::placeholder {
+    @content;
+  }
+
+  :input-placeholder {
+    @content;
+  }
 }
 
 @mixin flex-variant($display, $direction: false, $align: false, $justify: false, $wrap: false) {
@@ -48,11 +59,23 @@
 }
 
 @mixin flex($direction: false, $align: false, $justify: false, $wrap: false) {
-  @include flex-variant(flex, $direction: $direction, $align: $align, $justify: $justify, $wrap: $wrap);
+  @include flex-variant(
+    flex,
+    $direction: $direction,
+    $align: $align,
+    $justify: $justify,
+    $wrap: $wrap
+  );
 }
 
 @mixin inline-flex($direction: false, $align: false, $justify: false, $wrap: false) {
-  @include flex-variant(inline-flex, $direction: $direction, $align: $align, $justify: $justify, $wrap: $wrap);
+  @include flex-variant(
+    inline-flex,
+    $direction: $direction,
+    $align: $align,
+    $justify: $justify,
+    $wrap: $wrap
+  );
 }
 
 @mixin font-face($font-name, $file-name, $weight: normal, $style: normal) {
@@ -62,20 +85,22 @@
     font-weight: $weight;
     src: url($file-name + '.eot');
     src:
-            url($file-name + '.eot?#iefix') format('embedded-opentype'),
-            url($file-name + '.woff') format('woff'),
-            url($file-name + '.ttf') format('truetype'),
-            url($file-name + '.svg##{$font-name}') format('svg');
+      url($file-name + '.eot?#iefix') format('embedded-opentype'),
+      url($file-name + '.woff') format('woff'),
+      url($file-name + '.ttf') format('truetype'),
+      url($file-name + '.svg##{$font-name}') format('svg');
   }
 }
 
 @mixin svg-icon($color: false, $width: false, $height: $width) {
   display: inline-flex;
   flex-shrink: 0;
-  @if ($width) {
+
+  @if $width {
     width: $width;
   }
-  @if ($height) {
+
+  @if $height {
     height: $height;
   }
 

@@ -1,255 +1,272 @@
-@use "../abstracts" as *;
+@use '../abstracts' as *;
 
 .header {
-	position: fixed;
-	top: 0;
-	left: 0;
-	right: 0;
-	z-index: 100;
-	height: var(--header-height);
-	display: flex;
-	align-items: center;
-	background-color: color(white);
-	border-bottom: 1px solid color(border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  background-color: color(white);
+  border-bottom: 1px solid color(border);
 
-	&-container {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
+  &-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 
 .logo {
-	display: flex;
-	align-items: center;
-	gap: 2px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
 
-	&-mark {
-		@include flex-center;
-		width: 34px;
-		height: 34px;
-		border-radius: 50%;
-		background-color: color(text-dark);
-		color: color(white);
-		font-family: font(dancing);
-		font-weight: 700;
-		font-size: 22px;
-		line-height: 1;
+  &-mark {
+    @include flex-center;
 
-		@include mq(md) {
-			width: 40px;
-			height: 40px;
-			font-size: 26px;
-		}
-	}
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: color(text-dark);
+    color: color(white);
+    font-family: font(dancing);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1;
 
-	&-text {
-		font-family: font(dancing);
-		font-weight: 700;
-		font-size: 22px;
-		line-height: 1;
-		color: color(text-dark);
+    @include mq(md) {
+      width: 40px;
+      height: 40px;
+      font-size: 26px;
+    }
+  }
 
-		@include mq(md) {
-			font-size: 26px;
-		}
-	}
+  &-text {
+    font-family: font(dancing);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1;
+    color: color(text-dark);
+
+    @include mq(md) {
+      font-size: 26px;
+    }
+  }
 }
 
 .burger-btn {
-	@include flex-center;
-	width: 40px;
-	height: 40px;
-	cursor: pointer;
-	color: color(text-dark);
+  @include flex-center;
 
-	.icon-close { display: none; }
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  color: color(text-dark);
 
-	@include mq(md) { display: none; }
+  .icon-close {
+    display: none;
+  }
+
+  @include mq(md) {
+    display: none;
+  }
 }
 
 .menu-toggle-input {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 1px;
-	height: 1px;
-	opacity: 0;
-	pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 
-	&:checked ~ .burger-btn {
-		.icon-burger { display: none; }
-		.icon-close { display: block; }
-	}
+  &:checked ~ .burger-btn {
+    .icon-burger {
+      display: none;
+    }
 
-	&:focus-visible ~ .burger-btn {
-		@include focus-ring;
-	}
+    .icon-close {
+      display: block;
+    }
+  }
+
+  &:focus-visible ~ .burger-btn {
+    @include focus-ring;
+  }
 }
 
 .nav {
-	display: none;
-	position: fixed;
-	top: var(--header-height);
-	left: 0;
-	right: 0;
-	bottom: 0;
-	flex-direction: column;
-	justify-content: space-between;
-	gap: 24px;
-	padding: 20px var(--container-padding) 32px;
-	overflow-y: auto;
-	background-color: color(white);
+  display: none;
+  position: fixed;
+  inset: var(--header-height) 0 0 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px var(--container-padding) 32px;
+  overflow-y: auto;
+  background-color: color(white);
 
-	.menu-toggle-input:checked ~ & {
-		display: flex;
-	}
+  .menu-toggle-input:checked ~ & {
+    display: flex;
+  }
 
-	@include mq(md) {
-		display: flex;
-		position: static;
-		flex-direction: row;
-		justify-content: flex-start;
-		align-items: center;
-		gap: 24px;
-		padding: 0;
-		overflow: visible;
-		background-color: transparent;
-	}
+  @include mq(md) {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 24px;
+    padding: 0;
+    overflow: visible;
+    background-color: transparent;
+  }
 
-	@include mq(lg) {
-		gap: 40px;
-	}
+  @include mq(lg) {
+    gap: 40px;
+  }
 
-	&-list {
-		display: flex;
-		flex-direction: column;
+  &-list {
+    display: flex;
+    flex-direction: column;
 
-		@include mq(md) {
-			flex-direction: row;
-			gap: 24px;
-		}
+    @include mq(md) {
+      flex-direction: row;
+      gap: 24px;
+    }
 
-		@include mq(lg) {
-			gap: 40px;
-		}
-	}
+    @include mq(lg) {
+      gap: 40px;
+    }
+  }
 
-	&-item {
-		border-bottom: 1px solid color(border);
+  &-item {
+    border-bottom: 1px solid color(border);
 
-		@include mq(md) {
-			border-bottom: none;
-		}
-	}
+    @include mq(md) {
+      border-bottom: none;
+    }
+  }
 
-	&-link {
-		display: block;
-		padding: 16px 0;
-		font-family: font(oswald);
-		font-weight: 300;
-		font-size: 24px;
-		line-height: 1.25;
-		letter-spacing: 2px;
-		text-transform: uppercase;
-		color: color(text-dark);
+  &-link {
+    display: block;
+    padding: 16px 0;
+    font-family: font(oswald);
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: color(text-dark);
 
-		&:hover,
-		&.active {
-			color: color(accent);
-		}
+    &:hover,
+    &.active {
+      color: color(accent);
+    }
 
-		@include mq(md) {
-			padding: 0;
-			font-weight: 400;
-			font-size: 13px;
-			line-height: 19px;
-			letter-spacing: 1px;
-		}
-	}
+    @include mq(md) {
+      padding: 0;
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 19px;
+      letter-spacing: 1px;
+    }
+  }
 
-	&-actions {
-		display: flex;
-		flex-direction: column;
-		gap: 12px;
+  &-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 
-		@include mq(md) {
-			flex-direction: row;
-		}
-	}
+    @include mq(md) {
+      flex-direction: row;
+    }
+  }
 
-	&-mobile-btn {
-		width: 100%;
+  &-mobile-btn {
+    width: 100%;
 
-		@include mq(md) { display: none; }
-	}
+    @include mq(md) {
+      display: none;
+    }
+  }
 
-	&-socials {
-		justify-content: center;
+  &-socials {
+    justify-content: center;
 
-		@include mq(md) { display: none; }
-	}
+    @include mq(md) {
+      display: none;
+    }
+  }
 }
 
 .btn-favourites {
-	@include button-reset;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 8px;
-	width: 100%;
-	height: 40px;
-	border: 1px solid color(border);
-	background-color: color(white);
-	color: color(text-dark);
-	font-family: font(oswald);
-	font-weight: 400;
-	font-size: var(--fs-ui);
-	letter-spacing: 1px;
-	text-transform: uppercase;
+  @include button-reset;
 
-	&:hover {
-		border-color: color(accent);
-		color: color(accent);
-	}
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  border: 1px solid color(border);
+  background-color: color(white);
+  color: color(text-dark);
+  font-family: font(oswald);
+  font-weight: 400;
+  font-size: var(--fs-ui);
+  letter-spacing: 1px;
+  text-transform: uppercase;
 
-	@include mq(md) {
-		width: 36px;
-		height: 36px;
-		padding: 0;
-		border: none;
-		background-color: color(accent);
-		color: color(white);
+  &:hover {
+    border-color: color(accent);
+    color: color(accent);
+  }
 
-		&:hover {
-			background-color: color(accent-hover);
-			color: color(white);
-		}
-	}
+  @include mq(md) {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    background-color: color(accent);
+    color: color(white);
+
+    &:hover {
+      background-color: color(accent-hover);
+      color: color(white);
+    }
+  }
 }
 
 .btn-fav-text {
-	@include mq(md) { display: none; }
+  @include mq(md) {
+    display: none;
+  }
 }
 
 .mobile-nav-info {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	padding: 20px;
-	background-color: color(bg-light);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background-color: color(bg-light);
 
-	@include mq(md) { display: none; }
+  @include mq(md) {
+    display: none;
+  }
 
-	&-label {
-		font-family: font(oswald);
-		font-size: 12px;
-		letter-spacing: 1.5px;
-		text-transform: uppercase;
-		color: color(muted);
-	}
+  &-label {
+    font-family: font(oswald);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: color(muted);
+  }
 
-	&-text {
-		color: color(text-dark);
-	}
+  &-text {
+    color: color(text-dark);
+  }
 }

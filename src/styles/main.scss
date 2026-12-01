@@ -1,52 +1,51 @@
-@use "sass:map";
-@use "abstracts" as *;
-@use "base/reset";
-@use "base/typography";
-@use "layout/grid";
-@use "layout/sections";
-@use "components/button";
-@use "components/header";
-@use "components/footer";
-@use "components/hero";
-@use "components/works";
-@use "components/cta";
-@use "components/services";
-@use "components/stats";
-@use "components/journal";
-@use "components/clients";
+@use 'sass:map';
+@use 'abstracts' as *;
+@use 'base/reset';
+@use 'base/typography';
+@use 'layout/grid';
+@use 'layout/sections';
+@use 'components/button';
+@use 'components/header';
+@use 'components/footer';
+@use 'components/hero';
+@use 'components/works';
+@use 'components/cta';
+@use 'components/services';
+@use 'components/stats';
+@use 'components/journal';
+@use 'components/clients';
 
 :root {
-	--color-accent: #{color(accent)};
-	--color-accent-hover: #{color(accent-hover)};
-	--color-teal: #{color(teal)};
-	--color-text-dark: #{color(text-dark)};
-	--color-text: #{color(text)};
-	--color-muted: #{color(muted)};
-	--color-bg-light: #{color(bg-light)};
-	--color-border: #{color(border)};
-	--color-footer: #{color(footer)};
-	--color-white: #{color(white)};
-
-	--header-height: 64px;
-	--section-padding: 56px;
-	--container-padding: 20px;
-	--container-max-width: 1100px;
-	--fs-ui: 12px;
+  --color-accent: #{color(accent)};
+  --color-accent-hover: #{color(accent-hover)};
+  --color-teal: #{color(teal)};
+  --color-text-dark: #{color(text-dark)};
+  --color-text: #{color(text)};
+  --color-muted: #{color(muted)};
+  --color-bg-light: #{color(bg-light)};
+  --color-border: #{color(border)};
+  --color-footer: #{color(footer)};
+  --color-white: #{color(white)};
+  --header-height: 64px;
+  --section-padding: 56px;
+  --container-padding: 20px;
+  --container-max-width: 1100px;
+  --fs-ui: 12px;
 }
 
 @include mq(md) {
-	:root {
-		--header-height: 84px;
-		--section-padding: 72px;
-		--container-padding: 40px;
-		--fs-ui: 13px;
-	}
+  :root {
+    --header-height: 84px;
+    --section-padding: 72px;
+    --container-padding: 40px;
+    --fs-ui: 13px;
+  }
 }
 
 @include mq(lg) {
-	:root {
-		--header-height: 100px;
-		--section-padding: 90px;
-		--container-padding: 90px;
-	}
+  :root {
+    --header-height: 100px;
+    --section-padding: 90px;
+    --container-padding: 90px;
+  }
 }

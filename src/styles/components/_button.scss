@@ -1,42 +1,47 @@
-@use "../abstracts" as *;
+@use '../abstracts' as *;
 
 .btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 8px;
-	height: 40px;
-	padding: 0 20px;
-	font-family: font(oswald);
-	font-weight: 400;
-	font-size: var(--fs-ui);
-	line-height: 19px;
-	letter-spacing: 1px;
-	text-transform: uppercase;
-	user-select: none;
-	backdrop-filter: blur(4px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  font-family: font(oswald);
+  font-weight: 400;
+  font-size: var(--fs-ui);
+  line-height: 19px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  user-select: none;
+  backdrop-filter: blur(4px);
 
-	&--primary {
-		background-color: color(accent);
-		color: color(white);
+  &--primary {
+    background-color: color(accent);
+    color: color(white);
 
-		&:hover {
-			background-color: color(accent-hover);
-		}
-	}
+    &:hover {
+      background-color: color(accent-hover);
+    }
+  }
 
-	&--secondary {
-		background-color: color(white);
-		color: color(text-dark);
-		border: 1px solid color(border);
+  &--secondary {
+    background-color: color(white);
+    color: color(text-dark);
+    border: 1px solid color(border);
 
-		&:hover {
-			border-color: color(accent);
-			color: color(accent);
-		}
-	}
+    &:hover {
+      border-color: color(accent);
+      color: color(accent);
+    }
+  }
 }
 
 // Compatibility classes (used with Pug mixin output)
-.btn-primary { @extend .btn--primary; }
-.btn-secondary { @extend .btn--secondary; }
+.btn-primary {
+  @extend .btn--primary;
+}
+
+.btn-secondary {
+  @extend .btn--secondary;
+}

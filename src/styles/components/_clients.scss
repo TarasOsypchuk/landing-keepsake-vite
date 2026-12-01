@@ -1,108 +1,117 @@
-@use "../abstracts" as *;
+@use '../abstracts' as *;
 
 .client-logos {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
 
-	@include mq(md) {
-		grid-template-columns: repeat(3, 1fr);
-	}
+  @include mq(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
 
-	@include mq(lg) {
-		grid-template-columns: repeat(6, 1fr);
-	}
+  @include mq(lg) {
+    grid-template-columns: repeat(6, 1fr);
+  }
 }
 
 .client-logo {
-	@include flex-center;
-	height: 72px;
-	font-size: 22px;
-	line-height: 33px;
-	letter-spacing: 1px;
-	color: color(logo);
+  @include flex-center;
+
+  height: 72px;
+  font-size: 22px;
+  line-height: 33px;
+  letter-spacing: 1px;
+  color: color(logo);
 }
 
 .testimonial {
-	display: flex;
-	flex-direction: column;
-	gap: 14px;
-	margin-top: 14px;
-	padding: 28px 24px;
-	background-color: color(bg-light);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 28px 24px;
+  background-color: color(bg-light);
 
-	@include mq(md) { padding: 40px 48px; }
+  @include mq(md) {
+    padding: 40px 48px;
+  }
 }
 
 .quote-mark {
-	height: 44px;
-	font-family: font(open-sans);
-	font-weight: 700;
-	font-size: 64px;
-	line-height: 44px;
-	color: color(accent);
+  height: 44px;
+  font-family: font(open-sans);
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 44px;
+  color: color(accent);
 }
 
 .testimonial-text {
-	font-weight: 300;
-	font-size: 16px;
-	line-height: 1.6;
-	color: color(text-dark);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.6;
+  color: color(text-dark);
 
-	@include mq(md) { font-size: 19px; }
-	@include mq(lg) { font-size: 22px; }
+  @include mq(md) {
+    font-size: 19px;
+  }
+
+  @include mq(lg) {
+    font-size: 22px;
+  }
 }
 
 .testimonial-author {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .author-info {
-	display: flex;
-	align-items: center;
-	gap: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .author-avatar {
-	@include flex-center;
-	width: 48px;
-	height: 48px;
-	border-radius: 50%;
-	background-color: color(teal);
-	color: color(white);
-	font-family: font(oswald);
-	font-size: 17px;
+  @include flex-center;
+
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: color(teal);
+  color: color(white);
+  font-family: font(oswald);
+  font-size: 17px;
 }
 
 .author-name {
-	font-family: font(oswald);
-	font-size: 14px;
-	line-height: 21px;
-	letter-spacing: 1.5px;
-	text-transform: uppercase;
-	color: color(text-dark);
+  font-family: font(oswald);
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: color(text-dark);
 }
 
 .author-role {
-	margin-top: 2px;
-	font-size: 13px;
-	line-height: 18px;
-	color: color(muted);
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: color(muted);
 }
 
 .slider-dots {
-	display: flex;
-	gap: 8px;
+  display: flex;
+  gap: 8px;
 }
 
 .dot {
-	width: 8px;
-	height: 4px;
-	background-color: color(dot);
+  width: 8px;
+  height: 4px;
+  background-color: color(dot);
 
-	&.active {
-		width: 24px;
-		background-color: color(accent);
-	}
+  &.active {
+    width: 24px;
+    background-color: color(accent);
+  }
 }
