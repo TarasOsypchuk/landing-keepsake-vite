@@ -10,3 +10,36 @@ $breakpoints: (
     @content;
   }
 }
+
+$token-breakpoints: (base, md, lg);
+$header-heights: (
+  base: 60px,
+  md: 72px,
+  lg: 80px,
+);
+$section-padding: (
+  base: 48px,
+  md: 64px,
+  lg: 96px,
+);
+$container-padding: (
+  base: 16px,
+  md: 24px,
+  lg: 32px,
+);
+
+:root {
+  @each $bp in $token-breakpoints {
+    @if $bp == base {
+      --header-height: #{map.get($header-heights, base)};
+      --section-padding: #{map.get($section-padding, base)};
+      --container-padding: #{map.get($container-padding, base)};
+    } @else {
+      @include mq($bp) {
+        --header-height: #{map.get($header-heights, $bp)};
+        --section-padding: #{map.get($section-padding, $bp)};
+        --container-padding: #{map.get($container-padding, $bp)};
+      }
+    }
+  }
+}

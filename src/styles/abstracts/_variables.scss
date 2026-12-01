@@ -48,3 +48,20 @@ $fonts: (
 @function font($key) {
   @return map.get($fonts, $key);
 }
+
+$spacing: (
+  xs: 4px,
+  sm: 8px,
+  md: 16px,
+  lg: 24px,
+  xl: 48px,
+  xxl: 80px,
+);
+
+@function space($key) {
+  @if not map.has-key($spacing, $key) {
+    @error 'Unknown spacing key: #{$key}. Available: #{map.keys($spacing)}';
+  }
+
+  @return map.get($spacing, $key);
+}

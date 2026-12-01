@@ -30,3 +30,23 @@
   background: none;
   cursor: pointer;
 }
+
+@mixin truncate($lines: 1, $line-height: 1.5) {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  line-height: $line-height;
+  max-height: calc(#{$line-height} * #{$lines} * 1em);
+}
+
+@mixin hover-lift($distance: -4px, $duration: 0.25s) {
+  transition:
+    transform $duration ease,
+    box-shadow $duration ease;
+
+  &:hover {
+    transform: translateY($distance);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+  }
+}
