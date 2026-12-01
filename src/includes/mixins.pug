@@ -17,3 +17,15 @@ mixin section-heading(title, desc)
 	h2.section-title= title
 	if desc
 		p.section-desc= desc
+
+mixin picture(name, alt, cls)
+	picture
+		source(type="image/avif" srcset=`/src/assets/images/${name}.avif`)
+		source(type="image/webp" srcset=`/src/assets/images/${name}.webp`)
+		img(
+			src=`/src/assets/images/${name}.png`
+			alt=alt
+			class=cls
+			loading="lazy"
+			decoding="async"
+		)
