@@ -3,6 +3,7 @@
 🔗 **Живий сайт:** https://tarasosypchuk.github.io/landing-keepsake-vite/
 
 ## Стек
+
 - Vite + Vituum
 - Pug (шаблонізатор)
 - SCSS (abstracts, base, layout, components)
@@ -10,6 +11,7 @@
 - Prettier + Stylelint + husky + lint-staged
 
 ## Команди
+
 ```bash
 npm install       # встановити залежності
 npm run dev       # запуск локально
@@ -21,6 +23,7 @@ npm run deploy    # публікація на GitHub Pages
 ```
 
 ## Структура проекту
+
 ```
 src/
  ├─ assets/images/   # зображення (PNG, WebP, AVIF)
